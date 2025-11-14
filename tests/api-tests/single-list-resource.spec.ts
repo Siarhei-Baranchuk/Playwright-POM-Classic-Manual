@@ -1,13 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { BASE_API_URL } from "../../helpers/api/endpoints";
+import { BASE_API_URL, API_HEADERS } from "../../helpers/api/endpoints";
 import { RESPONSE } from "../../helpers/api/user-data";
 
 test.describe.parallel("Single/List recourses api tests", async () => {
   test("GET. Recourse list", async ({ request }) => {
     const response = await request.get(BASE_API_URL.RESOURCE_LIST, {
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
     expect(response.status()).toBe(RESPONSE.STATUS.OK_200);
@@ -28,9 +26,7 @@ test.describe.parallel("Single/List recourses api tests", async () => {
 
   test("GET. Single recourse", async ({ request }) => {
     const response = await request.get(BASE_API_URL.SINGLE_RESOURCE, {
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
     expect(response.status()).toBe(RESPONSE.STATUS.OK_200);
@@ -46,9 +42,7 @@ test.describe.parallel("Single/List recourses api tests", async () => {
 
   test("GET. Single user not found", async ({ request }) => {
     const response = await request.get(BASE_API_URL.INVALID_RESOURCE, {
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = JSON.parse(await response.text());
     expect(response.status()).toBe(RESPONSE.STATUS.NOT_FOUND_404);

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { BASE_API_URL } from "../../helpers/api/endpoints";
+import { BASE_API_URL, API_HEADERS } from "../../helpers/api/endpoints";
 import { API_USER_DATA, randomJobTitle, randomName, RESPONSE } from "../../helpers/api/user-data";
 
 test.describe.parallel("Create, Update, Delete user api tests", () => {
@@ -10,9 +10,7 @@ test.describe.parallel("Create, Update, Delete user api tests", () => {
         name: API_USER_DATA.USER_NAME,
         job: API_USER_DATA.JOB_TITLE,
       },
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 
@@ -30,9 +28,7 @@ test.describe.parallel("Create, Update, Delete user api tests", () => {
         name: randomName,
         job: randomJobTitle,
       },
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 
@@ -48,9 +44,7 @@ test.describe.parallel("Create, Update, Delete user api tests", () => {
       data: {
         name: randomName,
       },
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 
@@ -65,9 +59,7 @@ test.describe.parallel("Create, Update, Delete user api tests", () => {
       data: {
         job: randomJobTitle,
       },
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 
@@ -79,9 +71,7 @@ test.describe.parallel("Create, Update, Delete user api tests", () => {
 
   test("DELETE. Delete user", async ({ request }) => {
     const response = await request.delete(BASE_API_URL.USER_DELETE, {
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     expect(response.status()).toBe(RESPONSE.STATUS.OK_204);
   });

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { BASE_API_URL } from "../../helpers/api/endpoints";
+import { BASE_API_URL, API_HEADERS } from "../../helpers/api/endpoints";
 import { API_USER_DATA, RESPONSE } from "../../helpers/api/user-data";
 
 test.describe.parallel("Login user api tests", async () => {
@@ -9,9 +9,7 @@ test.describe.parallel("Login user api tests", async () => {
         email: API_USER_DATA.USER_EMAIL,
         password: API_USER_DATA.LOGIN_PASSWORD,
       },
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 
@@ -24,9 +22,7 @@ test.describe.parallel("Login user api tests", async () => {
       data: {
         email: API_USER_DATA.USER_EMAIL,
       },
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 
@@ -40,9 +36,7 @@ test.describe.parallel("Login user api tests", async () => {
       data: {
         password: API_USER_DATA.LOGIN_PASSWORD,
       },
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 

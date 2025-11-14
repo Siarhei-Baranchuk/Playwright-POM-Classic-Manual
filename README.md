@@ -2,40 +2,8 @@
 
 > Comprehensive framework for UI and API test automation using Playwright and TypeScript.
 
-This framework is designed for test automation of Zero Bank web application and ReqRes REST API. Built on the Page Object Model pattern with clear separation of concerns between components.
-
-## 📋 Table of Contents
-
-- [Architecture](#architecture)
-- [Installation](#installation)
-- [Running Tests](#running-tests)
-- [Project Structure](#project-structure)
-- [Page Object Model](#page-object-model)
-- [Writing Tests](#writing-tests)
-- [Reports](#reports)
-- [Configuration](#configuration)
-
-## 🏗️ Architecture
-
-The framework is built on the **Separation of Concerns** principle:
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   Tests Layer                           │
-│  • E2E UI Tests (login, payments, transfers, etc.)      │
-│  • API Tests (users, resources, etc.)                   │
-└─────────────────┬───────────────────────────────────────┘
-                  │
-        ┌─────────┴─────────┐
-        ▼                   ▼
-┌───────────────┐   ┌───────────────┐
-│ Page Objects  │   │    Helpers    │
-│               │   │               │
-│ • Locators    │   │ • Test Data   │
-│ • Actions     │   │ • Constants   │
-│ • Components  │   │ • Utilities   │
-└───────────────┘   └───────────────┘
-```
+This framework is designed for test automation of Zero Bank web application and ReqRes REST API. 
+Built on the Page Object Model pattern with clear separation of concerns between components.
 
 ### Key Principles:
 
@@ -45,26 +13,6 @@ The framework is built on the **Separation of Concerns** principle:
 ✅ **TypeScript** - strict typing for error prevention
 ✅ **Multi-browser** - support for Chromium, Firefox, WebKit
 
-## 📦 Installation
-
-### Prerequisites
-
-- Node.js >= 20.x
-- npm >= 10.x
-
-### Installing Dependencies
-
-```bash
-# Clone the repository
-git clone <repository-url>
-cd Playwright-PO-1-main
-
-# Install dependencies
-npm install
-
-# Install Playwright browsers
-npx playwright install
-```
 
 ## 🚀 Running Tests
 
@@ -91,33 +39,7 @@ npm run test-all-headed
 npm run test-e2e-chrome    # Chromium
 npm run test-e2e-firefox   # Firefox
 npm run test-e2e-webkit    # WebKit
-```
 
-### Running Specific Tests
-
-```bash
-# Run a specific file
-npx playwright test tests/e2e-ui-tests/e2e-login.spec.ts
-
-# Run test by name
-npx playwright test -g "Login / Logout Test"
-
-# Run in specific project
-npx playwright test --project=e2e-chromium
-npx playwright test --project=api-tests
-```
-
-### Debugging Tests
-
-```bash
-# Run in debug mode
-npx playwright test --debug
-
-# Run specific test in debug mode
-npx playwright test tests/e2e-ui-tests/e2e-login.spec.ts --debug
-
-# Open UI Mode for interactive debugging
-npx playwright test --ui
 ```
 
 ## 📁 Project Structure
@@ -189,25 +111,6 @@ export class PageName extends BasePage {
 
 ### Examples from this project
 
-**Simple page (HomePage):**
-
-```typescript
-export class HomePage extends BasePage {
-  readonly onlineBankingLink: Locator;
-  readonly feedbackLink: Locator;
-
-  constructor(page: Page) {
-    super(page);
-    this.onlineBankingLink = page.locator("#onlineBankingMenu");
-    this.feedbackLink = page.locator("#feedback");
-  }
-
-  async openHP() {
-    await this.openPage(URLS.HOME_PAGE);
-  }
-}
-```
-
 **Page with actions (LoginPage):**
 
 ```typescript
@@ -231,35 +134,6 @@ export class LoginPage extends BasePage {
 }
 ```
 
-**Reusable component (NavBar):**
-
-```typescript
-export class NavBar {
-  readonly page: Page;
-  readonly signInButton: Locator;
-  readonly searchInput: Locator;
-  readonly logoutLink: Locator;
-  readonly payBillsTab: Locator;
-
-  constructor(page: Page) {
-    this.page = page;
-    this.signInButton = page.locator("#signin_button");
-    this.searchInput = page.locator("#searchTerm");
-    this.logoutLink = page.locator("#logout_link");
-    this.payBillsTab = page.locator("#pay_bills_tab");
-  }
-
-  async searchFor(value: string) {
-    await this.searchInput.fill(value);
-    await this.page.keyboard.press("Enter");
-  }
-
-  async logout() {
-    await this.userProfileDropdown.click();
-    await this.logoutLink.click();
-  }
-}
-```
 
 ### Common Features
 
@@ -271,19 +145,6 @@ export class NavBar {
 | Type safety | TypeScript types for all parameters |
 | Constants | URLs from `helpers/ui/urls.ts` |
 | Selectors priority | `getByRole()` > `locator("#id")` > `locator(".class")` |
-
-### Rules
-
-✅ **DO:**
-- Use `readonly` for locators
-- Inherit from `BasePage`
-- Create methods for user actions
-- Use constants from helpers
-
-❌ **DON'T:**
-- Store test data in Page Objects
-- Add assertions in Page Objects
-- Use business logic in Page Objects
 
 ## ✍️ Writing Tests
 
@@ -329,21 +190,6 @@ test.describe("Feature Name", () => {
 });
 ```
 
-### Using Test Data
-
-```typescript
-// ❌ Incorrect - hardcoded values
-await page.fill("#username", "john_doe");
-await expect(message).toHaveText("Success!");
-
-// ✅ Correct - using constants
-import { USER_DATA } from "../../helpers/ui/user-data";
-import { MESSAGES } from "../../helpers/ui/messages";
-
-await page.fill("#username", USER_DATA.USER_NAME);
-await expect(message).toHaveText(MESSAGES.SUCCESS_MESSAGE);
-```
-
 ## 📊 Reports
 
 ### HTML Report (Built-in)
@@ -351,9 +197,6 @@ await expect(message).toHaveText(MESSAGES.SUCCESS_MESSAGE);
 ```bash
 # Run tests with HTML report generation
 npm run test-all-report
-
-# Open the last report
-npx playwright show-report
 ```
 
 ### Allure Report
@@ -364,9 +207,6 @@ npm run generate-allure-report
 
 # Open Allure report
 npm run open-allure-report
-
-# Or combined command
-npm run test-all-report
 ```
 
 ### Test Failure Artifacts
@@ -376,31 +216,6 @@ When tests fail, the following are automatically saved:
 - **Videos** - full test recording (`test-results/`)
 - **Screenshots** - moment of failure
 - **Traces** - for detailed debugging
-
-```bash
-# View trace file
-npx playwright show-trace test-results/trace.zip
-```
-
-## ⚙️ Configuration
-
-### Main Settings (playwright.config.ts)
-
-```typescript
-{
-  timeout: 60000,              // Test timeout: 60 seconds
-  retries: 0,                  // Retries on failure
-  workers: 1,                  // Parallelism
-
-  use: {
-    headless: true,            // Headless mode
-    viewport: { width: 1920, height: 1080 },
-    actionTimeout: 15000,      // Action timeout: 15 seconds
-    video: "retain-on-failure", // Video only on failure
-    screenshot: "only-on-failure", // Screenshot only on failure
-  }
-}
-```
 
 ### Projects
 
@@ -439,10 +254,3 @@ export const BASE_URL = process.env.BASE_URL || "http://zero.webappsecurity.com"
 Siarhei Baranchuk
 
 ---
-
-**Built with:**
-
-- [Playwright](https://playwright.dev/) - automation framework
-- [TypeScript](https://www.typescriptlang.org/) - programming language
-- [Allure](https://allurereport.org/) - reporting system
-- [Faker.js](https://fakerjs.dev/) - test data generation

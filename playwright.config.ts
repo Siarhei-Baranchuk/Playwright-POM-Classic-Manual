@@ -6,7 +6,7 @@ const config: PlaywrightTestConfig = {
   // testDir: "tips",
   use: {
     headless: true,
-    // viewport: { width: 1980, height: 1080 },
+    viewport: { width: 1980, height: 1080 },
     actionTimeout: 15000,
     ignoreHTTPSErrors: true,
     video: "retain-on-failure",

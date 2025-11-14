@@ -1,13 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { BASE_API_URL } from "../../helpers/api/endpoints";
+import { BASE_API_URL, API_HEADERS } from "../../helpers/api/endpoints";
 import { RESPONSE } from "../../helpers/api/user-data";
 
 test.describe.parallel("Single/List users api tests", async () => {
   test("GET. Users list", async ({ request }) => {
     const response = await request.get(BASE_API_URL.USER_LIST, {
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
 
     const responseBody = await response.json();
@@ -29,9 +27,7 @@ test.describe.parallel("Single/List users api tests", async () => {
 
   test("GET. Single user", async ({ request }) => {
     const response = await request.get(BASE_API_URL.SINGLE_USER, {
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
 
@@ -49,9 +45,7 @@ test.describe.parallel("Single/List users api tests", async () => {
 
   test("GET. Single user not found", async ({ request }) => {
     const response = await request.get(BASE_API_URL.INVALID_USER, {
-      headers: {
-        "x-api-key": "reqres-free-v1",
-      },
+      headers: API_HEADERS,
     });
     const responseBody = await response.json();
     expect(response.status()).toBe(RESPONSE.STATUS.NOT_FOUND_404);

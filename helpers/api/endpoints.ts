@@ -16,3 +16,8 @@ export const BASE_API_URL = {
   USER_REGISTER: `${API_BASE_URL}register`,
   USER_LOGIN: `${API_BASE_URL}login`,
 };
+
+export const API_HEADERS = {
+  "x-api-key": "reqres-free-v1",
+  "Content-Type": "application/json",
+};
